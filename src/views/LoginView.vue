@@ -65,8 +65,8 @@ async function handleLogin() {
   try {
     await auth.login(form.value.email, form.value.password)
     if (!auth.isAdmin) {
-      error.value = 'Admin access required.'
-      auth.logout()
+      // Not an admin — send them to the candidate portal instead of blocking them
+      router.push({ name: 'candidate-jobs' })
       return
     }
     router.push('/')

@@ -19,7 +19,11 @@ export const usersApi = {
 // ── Jobs ─────────────────────────────────────────────────────────────────────
 export const adminJobsApi = {
   list: (params?: Record<string, unknown>) =>
-    api.get<{ success: boolean; data: Paginated<Job> }>('/admin/jobs', { params }),
+    api.get<{
+      success: boolean
+      data: Job[]
+      meta: { total: number; last_page: number; current_page: number; per_page: number }
+    }>('/admin/jobs', { params }),
 
   update: (id: number, data: Partial<Job>) =>
     api.patch(`/admin/jobs/${id}`, data),

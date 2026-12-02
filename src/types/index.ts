@@ -1,4 +1,16 @@
 // ── Auth ──────────────────────────────────────────────────────────────────────
+export interface CandidateProfile {
+  profession_id: number | null
+  specialty_id: number | null
+  profession?: { id: number; name: string }
+  specialty?: { id: number; name: string }
+  current_country?: string
+  experience_years?: string
+  nhs_band_preference?: string
+  sponsorship_required?: boolean
+  onboarding_completed_at?: string
+}
+
 export interface User {
   id: number
   name: string
@@ -9,6 +21,7 @@ export interface User {
   onboarding_completed: boolean
   roles: string[]
   created_at: string
+  candidate_profile?: CandidateProfile
 }
 
 // ── Jobs ─────────────────────────────────────────────────────────────────────
@@ -17,6 +30,7 @@ export interface Job {
   title: string
   organisation: string
   location: string
+  postcode?: string
   salary_text?: string
   salary_min?: number
   salary_max?: number
@@ -29,7 +43,13 @@ export interface Job {
   closing_date?: string
   published_date?: string
   source_url?: string
+  // Detail fields — populated when fetched via show endpoint
   description?: string
+  requirements?: string
+  qualifications?: string
+  experience_required?: string
+  sponsorship_information?: string
+  disclaimer?: string
 }
 
 // ── Job Sources ───────────────────────────────────────────────────────────────

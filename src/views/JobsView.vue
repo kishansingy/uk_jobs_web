@@ -88,9 +88,8 @@ async function loadJobs(p = 1) {
       search: search.value || undefined,
       status: statusFilter.value || undefined,
     })
-    const payload  = res.data.data
-    jobs.value     = payload.data      ?? []
-    lastPage.value = payload.last_page ?? payload.meta?.last_page ?? 1
+    jobs.value     = res.data.data         ?? []
+    lastPage.value = res.data.meta?.last_page ?? 1
   } catch { toast.error('Failed to load jobs') }
   finally { loading.value = false }
 }
