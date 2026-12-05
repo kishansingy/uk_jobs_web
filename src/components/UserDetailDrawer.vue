@@ -121,7 +121,7 @@
                   </span>
                 </div>
                 <p class="text-sm text-gray-500 capitalize">{{ subscription.billing_period }} · {{ subscription.provider }}</p>
-                <p class="text-xs text-gray-400">Started {{ formatDate(subscription.starts_at) }}</p>
+                <p class="text-xs text-gray-400">Started {{ formatDateTime(subscription.starts_at) }}</p>
               </div>
               <div v-else class="card !p-4 text-center text-sm text-gray-400">Free plan — no active subscription</div>
             </div>

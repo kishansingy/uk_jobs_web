@@ -12,6 +12,7 @@ export const authApi = {
     password_confirmation: string
     phone?: string
     country?: string
+    job_location_preference?: string
   }) =>
     api.post<{ success: boolean; data: { token: string; user: User } }>('/auth/register', data),
 

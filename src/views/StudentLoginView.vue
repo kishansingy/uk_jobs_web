@@ -110,12 +110,12 @@
               />
             </div>
 
-            <!-- Country -->
+            <!-- UK Location Preference (since we serve UK jobs only) -->
             <div>
-              <label class="block text-sm font-semibold text-gray-700 mb-1">Country of origin</label>
-              <select v-model="regForm.country" class="input">
-                <option value="">Select country…</option>
-                <option v-for="c in countries" :key="c" :value="c">{{ c }}</option>
+              <label class="block text-sm font-semibold text-gray-700 mb-1">Preferred job location in UK</label>
+              <select v-model="regForm.job_location_preference" class="input">
+                <option value="">Any location in UK</option>
+                <option v-for="loc in ukLocations" :key="loc" :value="loc">{{ loc }}</option>
               </select>
             </div>
 
@@ -226,19 +226,20 @@ const agreeTerms = ref(false)
 const loginForm = ref({ email: '', password: '' })
 
 const regForm = ref({
-  name:                  '',
-  email:                 '',
-  password:              '',
-  password_confirmation: '',
-  phone:                 '',
-  country:               '',
+  name:                    '',
+  email:                   '',
+  password:                '',
+  password_confirmation:   '',
+  phone:                   '',
+  job_location_preference: '',
 })
 
-const countries = [
-  'United Kingdom', 'Ireland', 'India', 'Philippines', 'Nigeria', 'South Africa',
-  'Zimbabwe', 'Ghana', 'Kenya', 'Pakistan', 'Sri Lanka', 'Bangladesh', 'Nepal',
-  'Australia', 'New Zealand', 'Canada', 'United States', 'Saudi Arabia',
-  'United Arab Emirates', 'Egypt', 'Jamaica', 'Other',
+const ukLocations = [
+  'London', 'Birmingham', 'Manchester', 'Leeds', 'Sheffield',
+  'Liverpool', 'Bristol', 'Newcastle', 'Nottingham', 'Leicester',
+  'Edinburgh', 'Glasgow', 'Cardiff', 'Belfast',
+  'Oxford', 'Cambridge', 'Brighton', 'Southampton', 'Reading',
+  'Any location in UK',
 ]
 
 // ── Sign In ───────────────────────────────────────────────────────────────────
@@ -264,12 +265,12 @@ async function handleRegister() {
   success.value = ''
   try {
     const res = await authApi.register({
-      name:                  regForm.value.name,
-      email:                 regForm.value.email,
-      password:              regForm.value.password,
-      password_confirmation: regForm.value.password_confirmation,
-      phone:                 regForm.value.phone   || undefined,
-      country:               regForm.value.country || undefined,
+      name:                    regForm.value.name,
+      email:                   regForm.value.email,
+      password:                regForm.value.password,
+      password_confirmation:   regForm.value.password_confirmation,
+      phone:                   regForm.value.phone                   || undefined,
+      job_location_preference: regForm.value.job_location_preference || undefined,
     })
     // Store token and user then redirect to jobs
     auth.setSession(res.data.data.token, res.data.data.user)

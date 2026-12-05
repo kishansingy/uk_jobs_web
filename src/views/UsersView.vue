@@ -150,24 +150,33 @@ async function loadUsers(p = 1) {
   loading.value = true
   page.value    = p
   try {
-    const res = await usersApi.list({
+    const res  = await usersApi.list({
       page:   p,
-      search: search.value      || undefined,
-      role:   roleFilter.value  || undefined,
+      search: search.value       || undefined,
+      role:   roleFilter.value   || undefined,
       active: activeFilter.value !== '' ? activeFilter.value : undefined,
     })
-    // Handle both old (Paginated wrapper) and new (flat array + meta) shapes
-    const data = res.data.data
-    if (Array.isArray(data)) {
-      rows.value     = data
-      lastPage.value = res.data.meta?.last_page ?? 1
-      total.value    = res.data.meta?.total      ?? data.length
+
+    // Backend returns: { success, data: User[], meta: { total, last_page, ... } }
+    // after the UserController update. Handle both old and new shape.
+    const payload = res.data
+
+    if (Array.isArray(payload.data)) {
+      // New flat shape: data = User[]
+      rows.value     = payload.data
+      lastPage.value = (payload as any).meta?.last_page ?? 1
+      total.value    = (payload as any).meta?.total      ?? payload.data.length
+    } else if (payload.data && Array.isArray((payload.data as any).data)) {
+      // Old Paginated shape: data = { data: User[], last_page, total }
+      const paged    = (payload.data as any)
+      rows.value     = paged.data     ?? []
+      lastPage.value = paged.last_page ?? 1
+      total.value    = paged.total     ?? 0
     } else {
-      rows.value     = (data as any).data     ?? []
-      lastPage.value = (data as any).last_page ?? 1
-      total.value    = (data as any).total     ?? 0
+      rows.value = []
     }
-  } catch {
+  } catch (e) {
+    console.error('loadUsers error', e)
     toast.error('Failed to load users')
   } finally {
     loading.value = false

@@ -20,6 +20,7 @@ export interface User {
   phone?: string
   country?: string
   active: boolean
+  email_verified?: boolean
   onboarding_completed: boolean
   roles: string[]
   created_at: string
