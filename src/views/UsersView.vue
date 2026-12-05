@@ -1,51 +1,114 @@
 <template>
   <div class="space-y-4">
+
+    <!-- Filters -->
     <div class="card !p-4 flex flex-wrap gap-3 items-center">
-      <input v-model="search" class="input w-60" placeholder="Search name or email" @input="loadUsers(1)" />
+      <input v-model="search" class="input w-56" placeholder="Search name, email or phone…" @input="loadUsers(1)" />
       <select v-model="roleFilter" class="input w-40" @change="loadUsers(1)">
         <option value="">All roles</option>
+        <option value="super-admin">Super Admin</option>
         <option value="admin">Admin</option>
-        <option value="candidate">Candidate</option>
+        <option value="free-user">Candidate</option>
       </select>
       <select v-model="activeFilter" class="input w-36" @change="loadUsers(1)">
         <option value="">All status</option>
         <option value="1">Active</option>
         <option value="0">Inactive</option>
       </select>
+      <span class="text-xs text-gray-400 ml-auto">{{ total }} total users</span>
     </div>
+
+    <!-- Table -->
     <div class="card !p-0 overflow-hidden">
-      <table class="table-auto w-full">
-        <thead>
-          <tr>
-            <th>Name</th><th>Email</th><th>Role</th><th>Country</th><th>Status</th><th>Joined</th><th>Actions</th>
-          </tr>
-        </thead>
-        <tbody v-if="loading">
-          <tr><td colspan="7" class="text-center py-10 text-gray-400">Loading</td></tr>
-        </tbody>
-        <tbody v-else-if="rows.length === 0">
-          <tr><td colspan="7" class="text-center py-10 text-gray-400">No users found.</td></tr>
-        </tbody>
-        <tbody v-else>
-          <tr v-for="row in rows" :key="row.id">
-            <td class="font-medium">{{ row.name }}</td>
-            <td>{{ row.email }}</td>
-            <td><span :class="row.roles.includes('admin') || row.roles.includes('super-admin') ? 'badge-blue' : 'badge-gray'">{{ row.roles[0] ?? 'candidate' }}</span></td>
-            <td>{{ row.country ?? '—' }}</td>
-            <td><span :class="row.active ? 'badge-green' : 'badge-red'">{{ row.active ? 'Active' : 'Inactive' }}</span></td>
-            <td>{{ formatDate(row.created_at) }}</td>
-            <td class="text-right pr-4">
-              <button class="text-xs text-nhs-blue hover:underline mr-3" @click="selectedUser = row">View</button>
-              <button class="text-xs text-gray-400 hover:underline" @click="toggleActive(row)">{{ row.active ? 'Deactivate' : 'Activate' }}</button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="overflow-x-auto">
+        <table class="table-auto w-full min-w-[900px]">
+          <thead>
+            <tr>
+              <th class="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Name</th>
+              <th class="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Email</th>
+              <th class="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Phone</th>
+              <th class="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Profession</th>
+              <th class="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Job Location</th>
+              <th class="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Country</th>
+              <th class="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Status</th>
+              <th class="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Registered</th>
+              <th class="text-right px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Actions</th>
+            </tr>
+          </thead>
+          <tbody v-if="loading">
+            <tr><td colspan="9" class="text-center py-10 text-gray-400">Loading…</td></tr>
+          </tbody>
+          <tbody v-else-if="rows.length === 0">
+            <tr><td colspan="9" class="text-center py-10 text-gray-400">No users found.</td></tr>
+          </tbody>
+          <tbody v-else>
+            <tr
+              v-for="row in rows"
+              :key="row.id"
+              class="border-t border-gray-50 hover:bg-gray-50 transition-colors"
+            >
+              <!-- Name + avatar -->
+              <td class="px-4 py-3">
+                <div class="flex items-center gap-2">
+                  <div class="w-8 h-8 rounded-full bg-nhs-blue flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
+                    {{ initials(row.name) }}
+                  </div>
+                  <span class="font-semibold text-sm text-gray-900">{{ row.name }}</span>
+                </div>
+              </td>
+              <!-- Email -->
+              <td class="px-4 py-3 text-sm text-gray-600">{{ row.email }}</td>
+              <!-- Phone -->
+              <td class="px-4 py-3 text-sm text-gray-600">{{ row.phone ?? '—' }}</td>
+              <!-- Profession -->
+              <td class="px-4 py-3">
+                <span v-if="row.candidate_profile?.profession" class="text-xs font-semibold text-nhs-blue bg-blue-50 px-2 py-0.5 rounded-full">
+                  {{ row.candidate_profile.profession.name }}
+                </span>
+                <span v-else class="text-xs text-gray-400">—</span>
+              </td>
+              <!-- Job location preference -->
+              <td class="px-4 py-3 text-sm text-gray-600">
+                {{ row.candidate_profile?.job_location_preference ?? '—' }}
+              </td>
+              <!-- Country of origin -->
+              <td class="px-4 py-3 text-sm text-gray-600">{{ row.country ?? '—' }}</td>
+              <!-- Status -->
+              <td class="px-4 py-3">
+                <span :class="row.active ? 'badge-green' : 'badge-red'">
+                  {{ row.active ? 'Active' : 'Inactive' }}
+                </span>
+              </td>
+              <!-- Registered -->
+              <td class="px-4 py-3 text-xs text-gray-500 whitespace-nowrap">
+                {{ formatDateTime(row.created_at) }}
+              </td>
+              <!-- Actions -->
+              <td class="px-4 py-3 text-right">
+                <button class="text-xs text-nhs-blue hover:underline mr-3 font-medium" @click="selectedUser = row">
+                  View
+                </button>
+                <button class="text-xs text-gray-400 hover:text-gray-600 hover:underline" @click="toggleActive(row)">
+                  {{ row.active ? 'Deactivate' : 'Activate' }}
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
       <div class="px-4 border-t border-gray-100">
         <AppPagination :current="page" :total="lastPage" @change="loadUsers" />
       </div>
     </div>
-    <UserDetailDrawer :user="selectedUser" @close="selectedUser = null" @toggle-active="toggleActive" @assign-role="assignRole" />
+
+    <!-- Detail drawer -->
+    <UserDetailDrawer
+      :user="selectedUser"
+      @close="selectedUser = null"
+      @toggle-active="toggleActive"
+      @assign-role="assignRole"
+    />
   </div>
 </template>
 
@@ -58,25 +121,52 @@ import AppPagination from '@/components/AppPagination.vue'
 import UserDetailDrawer from '@/components/UserDetailDrawer.vue'
 import type { User } from '@/types'
 
-const toast = useToastStore()
-const rows = ref<User[]>([])
-const loading = ref(false)
-const page = ref(1)
-const lastPage = ref(1)
-const search = ref('')
-const roleFilter = ref('')
+const toast       = useToastStore()
+const rows        = ref<User[]>([])
+const loading     = ref(false)
+const page        = ref(1)
+const lastPage    = ref(1)
+const total       = ref(0)
+const search      = ref('')
+const roleFilter  = ref('')
 const activeFilter = ref('')
 const selectedUser = ref<User | null>(null)
+
 const debouncedSearch = useDebounce(search, 350)
 watch(debouncedSearch, () => loadUsers(1))
 
+function initials(name: string) {
+  return name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()
+}
+
+function formatDateTime(d: string) {
+  return new Date(d).toLocaleString('en-GB', {
+    day: '2-digit', month: 'short', year: 'numeric',
+    hour: '2-digit', minute: '2-digit',
+  })
+}
+
 async function loadUsers(p = 1) {
   loading.value = true
-  page.value = p
+  page.value    = p
   try {
-    const res = await usersApi.list({ page: p, search: search.value || undefined, role: roleFilter.value || undefined, active: activeFilter.value !== '' ? activeFilter.value : undefined })
-    rows.value = res.data.data.data
-    lastPage.value = res.data.data.last_page
+    const res = await usersApi.list({
+      page:   p,
+      search: search.value      || undefined,
+      role:   roleFilter.value  || undefined,
+      active: activeFilter.value !== '' ? activeFilter.value : undefined,
+    })
+    // Handle both old (Paginated wrapper) and new (flat array + meta) shapes
+    const data = res.data.data
+    if (Array.isArray(data)) {
+      rows.value     = data
+      lastPage.value = res.data.meta?.last_page ?? 1
+      total.value    = res.data.meta?.total      ?? data.length
+    } else {
+      rows.value     = (data as any).data     ?? []
+      lastPage.value = (data as any).last_page ?? 1
+      total.value    = (data as any).total     ?? 0
+    }
   } catch {
     toast.error('Failed to load users')
   } finally {
@@ -99,10 +189,6 @@ async function assignRole(u: User, role: string) {
     await loadUsers(page.value)
     selectedUser.value = null
   } catch { toast.error('Failed to assign role') }
-}
-
-function formatDate(d: string) {
-  return new Date(d).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
 }
 
 onMounted(() => loadUsers())

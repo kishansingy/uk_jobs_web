@@ -20,35 +20,92 @@
           </div>
 
           <div class="p-6 space-y-6 flex-1">
-            <!-- Status & role -->
-            <div class="grid grid-cols-2 gap-4">
-              <div>
-                <p class="text-xs text-gray-500 mb-1">Status</p>
-                <span :class="user.active ? 'badge-green' : 'badge-red'">{{ user.active ? 'Active' : 'Inactive' }}</span>
+            <!-- Basic info grid -->
+            <div>
+              <p class="text-xs text-gray-500 uppercase tracking-wide font-semibold mb-3">Account Details</p>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <p class="text-xs text-gray-400 mb-1">Status</p>
+                  <span :class="user.active ? 'badge-green' : 'badge-red'">{{ user.active ? 'Active' : 'Inactive' }}</span>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-400 mb-1">Role</p>
+                  <span :class="user.roles?.some(r => ['admin','super-admin'].includes(r)) ? 'badge-blue' : 'badge-gray'">
+                    {{ user.roles?.[0] ?? 'candidate' }}
+                  </span>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-400 mb-1">Phone</p>
+                  <p class="text-sm font-medium text-gray-800">{{ user.phone ?? '—' }}</p>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-400 mb-1">Country of Origin</p>
+                  <p class="text-sm font-medium text-gray-800">{{ user.country ?? '—' }}</p>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-400 mb-1">Registered</p>
+                  <p class="text-sm font-medium text-gray-800">{{ formatDateTime(user.created_at) }}</p>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-400 mb-1">Email Verified</p>
+                  <span :class="user.email_verified ? 'badge-green' : 'badge-amber'">
+                    {{ user.email_verified ? 'Verified' : 'Unverified' }}
+                  </span>
+                </div>
               </div>
-              <div>
-                <p class="text-xs text-gray-500 mb-1">Role</p>
-                <span :class="user.roles?.includes('admin') ? 'badge-blue' : 'badge-gray'">
-                  {{ user.roles?.[0] ?? 'candidate' }}
-                </span>
+            </div>
+
+            <!-- Professional profile -->
+            <div>
+              <p class="text-xs text-gray-500 uppercase tracking-wide font-semibold mb-3">Professional Profile</p>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <p class="text-xs text-gray-400 mb-1">Profession</p>
+                  <p class="text-sm font-semibold text-nhs-blue">
+                    {{ user.candidate_profile?.profession?.name ?? '—' }}
+                  </p>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-400 mb-1">Specialty</p>
+                  <p class="text-sm font-medium text-gray-800">
+                    {{ user.candidate_profile?.specialty?.name ?? '—' }}
+                  </p>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-400 mb-1">Job Location Preference</p>
+                  <p class="text-sm font-medium text-gray-800">
+                    {{ user.candidate_profile?.job_location_preference ?? '—' }}
+                  </p>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-400 mb-1">Band Preference</p>
+                  <p class="text-sm font-medium text-gray-800">
+                    {{ user.candidate_profile?.nhs_band_preference ?? '—' }}
+                  </p>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-400 mb-1">Experience</p>
+                  <p class="text-sm font-medium text-gray-800">
+                    {{ user.candidate_profile?.experience_years ?? '—' }}
+                  </p>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-400 mb-1">Sponsorship Needed</p>
+                  <span v-if="user.candidate_profile?.sponsorship_required != null"
+                    :class="user.candidate_profile.sponsorship_required ? 'badge-amber' : 'badge-green'">
+                    {{ user.candidate_profile.sponsorship_required ? 'Yes' : 'No' }}
+                  </span>
+                  <span v-else class="text-sm text-gray-400">—</span>
+                </div>
               </div>
-              <div>
-                <p class="text-xs text-gray-500 mb-1">Country</p>
-                <p class="text-sm font-medium">{{ user.country ?? '—' }}</p>
-              </div>
-              <div>
-                <p class="text-xs text-gray-500 mb-1">Phone</p>
-                <p class="text-sm font-medium">{{ user.phone ?? '—' }}</p>
-              </div>
-              <div>
-                <p class="text-xs text-gray-500 mb-1">Joined</p>
-                <p class="text-sm font-medium">{{ formatDate(user.created_at) }}</p>
-              </div>
-              <div>
-                <p class="text-xs text-gray-500 mb-1">Onboarding</p>
-                <span :class="user.onboarding_completed ? 'badge-green' : 'badge-amber'">
-                  {{ user.onboarding_completed ? 'Complete' : 'Pending' }}
-                </span>
+            </div>
+
+            <!-- Registration metadata -->
+            <div v-if="user.candidate_profile?.registration_ip">
+              <p class="text-xs text-gray-500 uppercase tracking-wide font-semibold mb-3">Registration Metadata</p>
+              <div class="bg-gray-50 rounded-xl px-4 py-3">
+                <p class="text-xs text-gray-400 mb-1">Registration IP</p>
+                <p class="text-sm font-mono text-gray-700">{{ user.candidate_profile.registration_ip }}</p>
               </div>
             </div>
 
@@ -111,7 +168,11 @@ const initials = computed(() =>
   props.user?.name?.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase() ?? '??',
 )
 
-const formatDate = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
+const formatDateTime = (d: string) =>
+  new Date(d).toLocaleString('en-GB', {
+    day: '2-digit', month: 'short', year: 'numeric',
+    hour: '2-digit', minute: '2-digit',
+  })
 
 watch(() => props.user, async (u) => {
   subscription.value = null

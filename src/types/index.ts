@@ -5,6 +5,8 @@ export interface CandidateProfile {
   profession?: { id: number; name: string }
   specialty?: { id: number; name: string }
   current_country?: string
+  job_location_preference?: string
+  registration_ip?: string
   experience_years?: string
   nhs_band_preference?: string
   sponsorship_required?: boolean

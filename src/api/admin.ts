@@ -4,7 +4,11 @@ import type { Paginated, User, Job, JobSource, DashboardStats, Video } from '@/t
 // ── Users ─────────────────────────────────────────────────────────────────────
 export const usersApi = {
   list: (params?: Record<string, unknown>) =>
-    api.get<{ success: boolean; data: Paginated<User> }>('/admin/users', { params }),
+    api.get<{
+      success: boolean
+      data: User[]
+      meta: { total: number; last_page: number; current_page: number; per_page: number }
+    }>('/admin/users', { params }),
 
   show: (id: number) =>
     api.get<{ success: boolean; data: User }>(`/admin/users/${id}`),
