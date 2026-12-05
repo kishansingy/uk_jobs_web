@@ -5,8 +5,8 @@
       <div class="bg-white rounded-2xl shadow-2xl p-8">
         <!-- Header -->
         <div class="text-center mb-8">
-          <div class="text-5xl mb-3">🏥</div>
-          <h1 class="text-2xl font-bold text-gray-900">UK Medical Jobs</h1>
+          <img src="@/assets/logo.jpeg" alt="UK Jobs Guide" class="w-24 h-24 object-contain mx-auto mb-3" />
+          <h1 class="text-2xl font-bold text-gray-900">UK Jobs Guide</h1>
           <p class="text-gray-500 text-sm mt-1">Admin Portal</p>
         </div>
 
@@ -69,7 +69,7 @@ async function handleLogin() {
       router.push({ name: 'candidate-jobs' })
       return
     }
-    router.push('/')
+    router.push({ name: 'dashboard' })
   } catch (e: unknown) {
     const err = e as { response?: { data?: { message?: string } } }
     error.value = err.response?.data?.message ?? 'Invalid credentials.'

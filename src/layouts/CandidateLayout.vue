@@ -4,8 +4,8 @@
     <header class="bg-nhs-blue shadow-md sticky top-0 z-30">
       <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
         <div class="flex items-center gap-2">
-          <span class="text-xl">🏥</span>
-          <span class="text-white font-bold text-sm leading-tight">UK Medical Jobs</span>
+          <img src="@/assets/logo.jpeg" alt="UK Jobs Guide" class="w-9 h-9 object-contain rounded-lg bg-white p-0.5" />
+          <span class="text-white font-bold text-sm leading-tight">UK Jobs Guide</span>
         </div>
 
         <!-- Profession badge -->

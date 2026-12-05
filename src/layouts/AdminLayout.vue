@@ -5,9 +5,9 @@
       <!-- Logo -->
       <div class="px-6 py-5 border-b border-nhs-blue-dark">
         <div class="flex items-center gap-3">
-          <span class="text-2xl">🏥</span>
+          <img src="@/assets/logo.jpeg" alt="UK Jobs Guide" class="w-9 h-9 object-contain rounded-lg bg-white p-0.5" />
           <div>
-            <p class="text-white font-bold text-sm leading-tight">UK Medical Jobs</p>
+            <p class="text-white font-bold text-sm leading-tight">UK Jobs Guide</p>
             <p class="text-blue-200 text-xs">Admin Panel</p>
           </div>
         </div>
@@ -75,15 +75,15 @@ const route  = useRoute()
 const router = useRouter()
 
 const navItems = [
-  { name: 'dashboard',     label: 'Dashboard',    icon: '📊', to: '/'             },
-  { name: 'users',         label: 'Users',        icon: '👥', to: '/users'        },
-  { name: 'jobs',          label: 'Jobs',         icon: '💼', to: '/jobs'         },
-  { name: 'sources',       label: 'Job Sources',  icon: '🔗', to: '/sources'      },
-  { name: 'videos',        label: 'Videos',       icon: '🎬', to: '/videos'       },
-  { name: 'plans',         label: 'Plans',        icon: '💎', to: '/plans'        },
-  { name: 'notifications', label: 'Broadcasts',   icon: '📣', to: '/notifications'},
-  { name: 'audit',         label: 'Audit Log',    icon: '🔍', to: '/audit'        },
-  { name: 'reports',       label: 'Reports',      icon: '📈', to: '/reports'      },
+  { name: 'dashboard',     label: 'Dashboard',    icon: '📊', to: '/admin'             },
+  { name: 'users',         label: 'Users',        icon: '👥', to: '/admin/users'        },
+  { name: 'jobs',          label: 'Jobs',         icon: '💼', to: '/admin/jobs'         },
+  { name: 'sources',       label: 'Job Sources',  icon: '🔗', to: '/admin/sources'      },
+  { name: 'videos',        label: 'Videos',       icon: '🎬', to: '/admin/videos'       },
+  { name: 'plans',         label: 'Plans',        icon: '💎', to: '/admin/plans'        },
+  { name: 'notifications', label: 'Broadcasts',   icon: '📣', to: '/admin/notifications'},
+  { name: 'audit',         label: 'Audit Log',    icon: '🔍', to: '/admin/audit'        },
+  { name: 'reports',       label: 'Reports',      icon: '📈', to: '/admin/reports'      },
 ]
 
 const titleMap: Record<string, string> = {
@@ -102,7 +102,7 @@ const currentTitle = computed(() => titleMap[route.name as string] ?? 'Admin')
 const initials     = computed(() => auth.user?.name?.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase() ?? 'AD')
 
 const isActive = (to: string) =>
-  to === '/' ? route.path === '/' : route.path.startsWith(to)
+  to === '/admin' ? route.path === '/admin' : route.path.startsWith(to)
 
 async function handleLogout() {
   auth.logout()
