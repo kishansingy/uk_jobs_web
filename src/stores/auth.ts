@@ -17,6 +17,12 @@ export const useAuthStore = defineStore('auth', () => {
     localStorage.setItem('token', token.value)
   }
 
+  function setSession(newToken: string, newUser: User) {
+    token.value = newToken
+    user.value  = newUser
+    localStorage.setItem('token', newToken)
+  }
+
   async function fetchMe() {
     try {
       const res = await authApi.me()
@@ -33,5 +39,5 @@ export const useAuthStore = defineStore('auth', () => {
     localStorage.removeItem('token')
   }
 
-  return { user, token, isLoggedIn, isAdmin, login, fetchMe, logout }
+  return { user, token, isLoggedIn, isAdmin, login, setSession, fetchMe, logout }
 })

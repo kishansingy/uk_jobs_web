@@ -5,6 +5,16 @@ export const authApi = {
   login: (email: string, password: string) =>
     api.post<{ success: boolean; data: { token: string; user: User } }>('/auth/login', { email, password }),
 
+  register: (data: {
+    name: string
+    email: string
+    password: string
+    password_confirmation: string
+    phone?: string
+    country?: string
+  }) =>
+    api.post<{ success: boolean; data: { token: string; user: User } }>('/auth/register', data),
+
   me: () =>
     api.get<{ success: boolean; data: User }>('/auth/me'),
 
