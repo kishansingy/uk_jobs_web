@@ -2,10 +2,87 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="UK Medical Jobs — NHS career guidance and healthcare job matching" />
-    <title>UK Medical Jobs</title>
+
+    <!-- ── Favicon ──────────────────────────────────────────────────────── -->
+    <link rel="icon" type="image/jpeg" href="/src/assets/logo.jpeg" />
+
+    <!-- ── Primary SEO ──────────────────────────────────────────────────── -->
+    <title>UK Jobs Guide | NHS &amp; Healthcare Jobs — Doctors, Nurses, Pharmacists &amp; More</title>
+    <meta name="description" content="Find NHS and UK healthcare jobs across all medical fields — Doctors, Nurses, Pharmacists, Physiotherapists, Lab Technicians and more. Full-time and part-time roles. Visa sponsorship support. 10 years experience, 4,000+ visa approvals." />
+    <meta name="keywords" content="
+      UK medical jobs, NHS jobs, healthcare jobs UK, doctor jobs UK, nurse jobs UK,
+      pharmacist jobs UK, physiotherapist jobs UK, radiographer jobs UK,
+      healthcare assistant jobs, midwife jobs UK, lab technician jobs UK,
+      biomedical scientist jobs, occupational therapist jobs UK,
+      speech therapist jobs UK, paramedic jobs UK, dental nurse jobs UK,
+      dentist jobs UK, GP jobs UK, consultant jobs NHS, NHS band 5 jobs,
+      NHS band 6 jobs, NHS band 7 jobs, part time NHS jobs, full time NHS jobs,
+      NHS career, healthcare career UK, international nurse jobs UK,
+      visa sponsorship NHS, skilled worker visa healthcare,
+      NHS jobs London, NHS jobs Manchester, NHS jobs Birmingham,
+      registered nurse jobs UK, staff nurse jobs, mental health nurse jobs,
+      community nurse jobs, theatre nurse jobs, ICU nurse jobs,
+      junior doctor jobs UK, GP locum jobs, consultant physician jobs,
+      clinical pharmacist jobs, hospital pharmacist jobs,
+      NHS jobs guide, UK jobs guide, medical jobs guide UK
+    " />
+    <meta name="author" content="UK Jobs Guide" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://ukjobsguide.com/" />
+
+    <!-- ── Open Graph (Facebook, LinkedIn) ──────────────────────────────── -->
+    <meta property="og:type"        content="website" />
+    <meta property="og:url"         content="https://ukjobsguide.com/" />
+    <meta property="og:title"       content="UK Jobs Guide | NHS &amp; Healthcare Jobs" />
+    <meta property="og:description" content="Find NHS and UK healthcare jobs — Doctors, Nurses, Pharmacists, Physiotherapists and more. Visa sponsorship support. 3,599+ live vacancies." />
+    <meta property="og:image"       content="https://ukjobsguide.com/og-image.jpg" />
+    <meta property="og:locale"      content="en_GB" />
+    <meta property="og:site_name"   content="UK Jobs Guide" />
+
+    <!-- ── Twitter Card ─────────────────────────────────────────────────── -->
+    <meta name="twitter:card"        content="summary_large_image" />
+    <meta name="twitter:site"        content="@ukjobsguide" />
+    <meta name="twitter:title"       content="UK Jobs Guide | NHS &amp; Healthcare Jobs" />
+    <meta name="twitter:description" content="Find NHS and UK healthcare jobs — Doctors, Nurses, Pharmacists and more. 3,599+ live vacancies. Visa sponsorship support." />
+    <meta name="twitter:image"       content="https://ukjobsguide.com/og-image.jpg" />
+
+    <!-- ── Structured Data — Organisation ──────────────────────────────── -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "UK Jobs Guide",
+      "url": "https://ukjobsguide.com",
+      "logo": "https://ukjobsguide.com/src/assets/logo.jpeg",
+      "description": "UK Jobs Guide helps NHS and healthcare professionals find jobs across all medical fields in the UK. Specialising in Doctor, Nurse, Pharmacist, Physiotherapist, Lab Technician and all other healthcare roles.",
+      "foundingDate": "2014",
+      "areaServed": "GB",
+      "serviceType": ["Job Matching", "Career Guidance", "Visa Support", "Interview Preparation"]
+    }
+    </script>
+
+    <!-- ── Structured Data — JobPosting site ───────────────────────────── -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "UK Jobs Guide",
+      "url": "https://ukjobsguide.com",
+      "description": "NHS and healthcare job search platform for UK medical professionals",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://ukjobsguide.com/candidate/jobs?keyword={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <!-- ── Preconnect to API ─────────────────────────────────────────────── -->
+    <link rel="preconnect" href="https://api.ukjobs-guide.learnielts.org" />
   </head>
   <body>
     <div id="app"></div>

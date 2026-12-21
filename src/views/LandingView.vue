@@ -34,8 +34,8 @@
 
           <RouterLink
             to="/student/login"
-            class="inline-flex items-center text-xs sm:text-sm font-bold px-3 sm:px-4 py-2 rounded-xl bg-white text-nhs-blue hover:bg-blue-50 transition-all shadow-lg whitespace-nowrap"
-          ><span class="hidden sm:inline">Register Free </span><span>✨</span></RouterLink>
+            class="inline-flex items-center text-xs sm:text-sm font-bold px-3 sm:px-4 py-2 rounded-xl bg-yellow-400 text-gray-900 hover:bg-yellow-300 transition-all shadow-lg whitespace-nowrap"
+          >Register Free ✨</RouterLink>
 
           <!-- Hamburger -->
           <button
