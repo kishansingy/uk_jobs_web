@@ -13,21 +13,33 @@
     </div>
 
     <div class="card !p-0 overflow-hidden">
-      <table class="table-auto w-full">
+      <div class="overflow-x-auto">
+      <table class="table-auto w-full min-w-[900px]">
         <thead>
           <tr>
-            <th>Title</th><th>Organisation</th><th>Location</th><th>Band</th><th>Status</th><th>Closing</th><th class="text-right pr-4">Actions</th>
+            <th class="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Title</th>
+            <th class="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Organisation</th>
+            <th class="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Location</th>
+            <th class="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Band</th>
+            <th class="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Status</th>
+            <th class="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Closing</th>
+            <th class="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Created</th>
+            <th class="text-right px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">Actions</th>
           </tr>
         </thead>
         <tbody v-if="!loading && jobs.length">
-          <tr v-for="job in jobs" :key="job.id">
-            <td class="font-medium max-w-xs truncate">{{ job.title }}</td>
-            <td class="max-w-xs truncate">{{ job.organisation }}</td>
-            <td>{{ job.location }}</td>
-            <td>{{ job.band ?? '—' }}</td>
-            <td><span :class="statusBadge(job.status)">{{ job.status }}</span></td>
-            <td>{{ job.closing_date ? formatDate(job.closing_date) : '—' }}</td>
-            <td class="text-right pr-4 space-x-2">
+          <tr v-for="job in jobs" :key="job.id" class="border-t border-gray-50 hover:bg-gray-50 transition-colors">
+            <td class="px-4 py-3 font-medium max-w-xs truncate text-sm text-gray-900">{{ job.title }}</td>
+            <td class="px-4 py-3 max-w-xs truncate text-sm text-gray-600">{{ job.organisation }}</td>
+            <td class="px-4 py-3 text-sm text-gray-600">{{ job.location }}</td>
+            <td class="px-4 py-3 text-sm text-gray-600">{{ job.band ?? '—' }}</td>
+            <td class="px-4 py-3"><span :class="statusBadge(job.status)" class="text-xs">{{ job.status }}</span></td>
+            <td class="px-4 py-3 text-sm text-gray-600 whitespace-nowrap">{{ job.closing_date ? formatDate(job.closing_date) : '—' }}</td>
+            <td class="px-4 py-3 whitespace-nowrap">
+              <div class="text-xs font-semibold text-gray-700">{{ job.created_at ? formatDate(job.created_at) : '—' }}</div>
+              <div class="text-xs text-gray-400 mt-0.5">{{ job.first_seen_at ? formatTime(job.first_seen_at) : '' }}</div>
+            </td>
+            <td class="px-4 py-3 text-right space-x-2">
               <a
                 v-if="job.source_url"
                 :href="job.source_url"
@@ -36,17 +48,18 @@
                 class="text-xs text-nhs-blue hover:underline"
               >View</a>
               <button class="text-xs text-nhs-blue hover:underline" @click="reclassify(job)">Reclassify</button>
-              <button class="text-xs text-nhs-red hover:underline"  @click="confirmDelete(job)">Delete</button>
+              <button class="text-xs text-nhs-red hover:underline" @click="confirmDelete(job)">Delete</button>
             </td>
           </tr>
         </tbody>
         <tbody v-else-if="loading">
-          <tr><td colspan="7" class="text-center py-10 text-gray-400">Loading…</td></tr>
+          <tr><td colspan="8" class="text-center py-10 text-gray-400">Loading…</td></tr>
         </tbody>
         <tbody v-else>
-          <tr><td colspan="7" class="text-center py-10 text-gray-400">No jobs found.</td></tr>
+          <tr><td colspan="8" class="text-center py-10 text-gray-400">No jobs found.</td></tr>
         </tbody>
       </table>
+      </div>
       <div class="px-4 border-t border-gray-100">
         <AppPagination :current="page" :total="lastPage" @change="loadJobs" />
       </div>
@@ -122,6 +135,7 @@ const statusBadge = (s: string) => ({
 }[s] ?? 'badge-gray')
 
 const formatDate = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
+const formatTime = (d: string) => new Date(d).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
 
 onMounted(() => loadJobs())
 </script>

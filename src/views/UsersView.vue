@@ -16,6 +16,21 @@
         <option value="0">Inactive</option>
       </select>
       <span class="text-xs text-gray-400 ml-auto">{{ total }} total users</span>
+      <!-- Export button -->
+      <button
+        class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors shadow-sm disabled:opacity-50"
+        :disabled="exporting"
+        @click="exportUsers"
+      >
+        <span v-if="exporting" class="flex items-center gap-1.5">
+          <svg class="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/>
+          </svg>
+          Exporting…
+        </span>
+        <span v-else>⬇ Export Excel</span>
+      </button>
     </div>
 
     <!-- Table -->
@@ -124,6 +139,7 @@ import type { User } from '@/types'
 const toast       = useToastStore()
 const rows        = ref<User[]>([])
 const loading     = ref(false)
+const exporting   = ref(false)
 const page        = ref(1)
 const lastPage    = ref(1)
 const total       = ref(0)
@@ -144,6 +160,33 @@ function formatDateTime(d: string) {
     day: '2-digit', month: 'short', year: 'numeric',
     hour: '2-digit', minute: '2-digit',
   })
+}
+
+async function exportUsers() {
+  exporting.value = true
+  try {
+    const res = await usersApi.export({
+      search: search.value      || undefined,
+      role:   roleFilter.value  || undefined,
+      active: activeFilter.value !== '' ? activeFilter.value : undefined,
+    })
+    // Trigger browser download
+    const url      = URL.createObjectURL(new Blob([res.data], {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    }))
+    const link     = document.createElement('a')
+    link.href      = url
+    link.download  = `users-${new Date().toISOString().slice(0, 10)}.xlsx`
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+    URL.revokeObjectURL(url)
+    toast.success('Users exported successfully')
+  } catch {
+    toast.error('Export failed')
+  } finally {
+    exporting.value = false
+  }
 }
 
 async function loadUsers(p = 1) {

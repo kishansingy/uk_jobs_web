@@ -46,6 +46,8 @@ export interface Job {
   closing_date?: string
   published_date?: string
   source_url?: string
+  created_at?: string
+  first_seen_at?: string
   // Detail fields — populated when fetched via show endpoint
   description?: string
   requirements?: string

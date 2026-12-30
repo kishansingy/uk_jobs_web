@@ -6,6 +6,9 @@ export const usersApi = {
   list: (params?: Record<string, unknown>) =>
     api.get<{ success: boolean; data: User[] | Paginated<User>; meta?: { total: number; last_page: number; current_page: number; per_page: number } }>('/admin/users', { params }),
 
+  export: (params?: Record<string, unknown>) =>
+    api.get('/admin/users/export', { params, responseType: 'blob' }),
+
   show: (id: number) =>
     api.get<{ success: boolean; data: User }>(`/admin/users/${id}`),
 
